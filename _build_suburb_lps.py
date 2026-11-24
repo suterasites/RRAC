@@ -672,6 +672,8 @@ PAGES = [
             ("Car detailing Pakenham", "/car-detailing-pakenham"),
             ("Ceramic coating Berwick", "/ceramic-coating-berwick"),
             ("Paint correction Clyde North", "/paint-correction-clyde-north"),
+            ("Paint correction Cranbourne", "/paint-correction-cranbourne"),
+            ("Car detailing Clyde North", "/car-detailing-clyde-north"),
             ("All packages", "/packages"),
         ],
         "faq_extra": [
@@ -733,6 +735,7 @@ PAGES = [
             ("Paint correction Cranbourne", "/paint-correction-cranbourne"),
             ("Leather reconditioning Cranbourne", "/leather-reconditioning-cranbourne"),
             ("Car detailing Cranbourne", "/car-detailing-cranbourne"),
+            ("Ceramic coating Clyde North", "/ceramic-coating-clyde-north"),
             ("All packages", "/packages"),
         ],
         "faq_extra": [
