@@ -53,6 +53,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-C62DXBY0EC');
+  gtag('config', 'AW-18621863399');
 </script>
 <!-- Meta Pixel Code -->
 <script>/* SUTERA_META_PIXEL */
@@ -70,6 +71,38 @@ fbq('track', 'PageView');
 <noscript><img height="1" width="1" style="display:none" alt=""
 src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></noscript>
 <!-- End Meta Pixel Code -->
+<!-- Google Ads conversions + click attribution -->
+<script>/* SUTERA_GOOGLE_ADS */
+(function(){
+  function conv(label){ if (typeof window.gtag === 'function') { window.gtag('event', 'conversion', {send_to: label, transport_type: 'beacon'}); } }
+  if (location.pathname.replace(/\/$/, '').replace(/\.html$/, '') === '/thank-you') conv('AW-18621863399/tjKWCIHg3scdEOerzK9F');
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+    if (a) conv('AW-18621863399/6j92CITg3scdEOerzK9F');
+  }, true);
+  var KEY = 'rrac_attr', attr = null;
+  try { attr = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+  var p = new URLSearchParams(location.search);
+  var id = p.get('gclid') || p.get('gbraid') || p.get('wbraid') || '';
+  if (id || (!attr && p.get('utm_source'))) {
+    attr = {source: id ? 'google-ads' : p.get('utm_source'), gclid: id, landing_page: location.pathname};
+    try { sessionStorage.setItem(KEY, JSON.stringify(attr)); } catch (e) {}
+  }
+  if (!attr) return;
+  function stamp(){
+    document.querySelectorAll('form[action*="formspree"]').forEach(function(f){
+      Object.keys(attr).forEach(function(k){
+        if (!attr[k] || f.querySelector('input[name="' + k + '"]')) return;
+        var i = document.createElement('input');
+        i.type = 'hidden'; i.name = k; i.value = attr[k];
+        f.appendChild(i);
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', stamp); else stamp();
+})();
+</script>
+
 
 
 <link rel="stylesheet" href="assets/tailwind.css" />

@@ -2552,12 +2552,15 @@ def finish(out_path):
     changed, note = _load_patcher("meta_pixel_patch").patch(str(out_path))
     if note.startswith("SKIPPED"):
         sys.exit(f"{out_path.name}: meta pixel {note}")
+    ads_changed, ads_note = _load_patcher("google_ads_patch").patch(str(out_path))
+    if ads_note.startswith("SKIPPED"):
+        sys.exit(f"{out_path.name}: google ads tag {ads_note}")
     seo = _load_patcher("seo_100_patch").patch(out_path.name)
     html = out_path.read_text(encoding="utf-8")
-    for needle in ("987419320779913", 'name="twitter:image"', 'class="skip-link"', '<main id="main">'):
+    for needle in ("987419320779913", "AW-18621863399", 'name="twitter:image"', 'class="skip-link"', '<main id="main">'):
         if needle not in html:
             sys.exit(f"{out_path.name}: patched output still missing {needle}")
-    return ([note] if changed else []) + seo
+    return ([note] if changed else []) + ([ads_note] if ads_changed else []) + seo
 
 
 def main():
