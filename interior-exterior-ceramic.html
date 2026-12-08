@@ -152,6 +152,28 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
   .offer-stars { display: flex; gap: 2px; color: var(--accent); }
   .offer-stars svg { width: 16px; height: 16px; }
   .offer-price { height: auto; }
+  .offer-hero-pad { padding-top: 2.5rem; padding-bottom: 4rem; }
+  @media (min-width: 768px) { .offer-hero-pad { padding-top: 7rem; padding-bottom: 7rem; } }
+  .offer-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  @media (max-width: 639px) { .offer-ctas .btn { width: 100%; } }
+  .offer-rating { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; font-size: 0.95rem; color: var(--muted); }
+  .offer-rating strong { color: #fff; font-weight: 600; }
+  #reviews, #enquire { scroll-margin-top: 1rem; }
+  .offer-sticky { display: none; }
+  @media (max-width: 767px) {
+    body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+    .offer-sticky {
+      display: grid; grid-template-columns: 1fr 1.35fr; gap: 0.6rem;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+      padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
+      background: rgba(6,6,6,0.97); border-top: 1px solid var(--line);
+      transform: translateY(110%); visibility: hidden;
+      transition: transform .25s ease, visibility 0s linear .25s;
+    }
+    .offer-sticky.is-on { transform: none; visibility: visible; transition: transform .25s ease; }
+    .offer-sticky .btn { padding: 0.8rem 0.5rem; font-size: 0.9rem; box-shadow: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .offer-sticky, .offer-sticky.is-on { transition: none; } }
 </style>
 </head>
 
@@ -336,17 +358,26 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
 <section class="relative hero-bg overflow-hidden">
   <img width="1200" height="1500" src="brand_assets/mercedes-gle-studio-front.jpeg" srcset="brand_assets/offer/mercedes-gle-studio-front-600.jpg 640w, brand_assets/offer/mercedes-gle-studio-front-800.jpg 800w, brand_assets/mercedes-gle-studio-front.jpeg 1200w" sizes="100vw" alt="" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
   <div class="offer-scrim" aria-hidden="true"></div>
-  <div class="relative z-10 container-x py-20 md:py-28">
+  <div class="relative z-10 container-x offer-hero-pad">
     <div class="max-w-3xl">
       <div class="tagline mb-5">Melbourne's South East &middot; New and newer cars</div>
       <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] mb-6">
         Interior &amp; Exterior Ceramic Coating<br class="hidden sm:block" />
         <span class="brand-gradient-text">For $990</span>
       </h1>
-      <p class="text-lg md:text-xl text-neutral-300 max-w-2xl mb-8 leading-relaxed">
-        Deep gloss outside. Everyday protection inside. The best time to coat a car is while the paint is still good, and Dylan does every one himself at the Cranbourne North studio.
+      <p class="text-lg md:text-xl text-neutral-300 max-w-2xl mb-7 leading-relaxed">
+        Deep gloss outside, everyday protection inside. Dylan does every car himself at the Cranbourne North studio.
       </p>
-      <div class="sub-card offer-bonus p-6 mb-9 max-w-2xl">
+      <div class="offer-ctas">
+        <a href="#enquire" class="btn btn-primary">Claim my $990 offer</a>
+        <a href="tel:0449801505" class="btn btn-secondary">Call Dylan 0449 801 505</a>
+      </div>
+      <a href="#reviews" class="offer-rating">
+        <span class="offer-stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></span>
+        <span><strong>5.0</strong> from 100+ Google reviews</span>
+      </a>
+      <p class="text-sm text-neutral-400 mt-3">Limited to the next 5 customers. Nothing is paid online.</p>
+      <div class="sub-card offer-bonus p-6 mt-8 max-w-2xl">
         <div class="flex items-start gap-4">
           <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v5.8M12 15.2V21M3 12h5.8M15.2 12H21"/></svg></div>
           <div>
@@ -355,11 +386,6 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
           </div>
         </div>
       </div>
-      <div class="flex flex-wrap gap-3">
-        <a href="#enquire" class="btn btn-primary">Claim my $990 offer</a>
-        <a href="tel:0449801505" class="btn btn-secondary">Call Dylan 0449 801 505</a>
-      </div>
-      <p class="text-sm text-neutral-400 mt-5">Limited to the next 5 customers. Nothing is paid online.</p>
     </div>
   </div>
 </section>
@@ -393,7 +419,98 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
   </div>
 </section>
 
-<div class="section-divider"></div>
+<section class="py-20 md:py-28 bg-[#0a0a0a]">
+  <div class="container-x">
+    <div class="max-w-2xl mb-10">
+      <div class="tagline mb-4">Recent work</div>
+      <h2 class="text-3xl md:text-5xl mb-5 uppercase leading-tight">Cars from the studio</h2>
+      <p class="text-neutral-400 text-lg leading-relaxed">Every car here was done by Dylan at the Cranbourne North studio. No stock photos.</p>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <figure class="border border-white/10 overflow-hidden">
+        <img width="600" height="800" src="brand_assets/offer/byd-sealion-studio-front-600.jpg" alt="Blue BYD Sealion under the hexagon lights in the Cranbourne North studio" loading="lazy" decoding="async" class="w-full object-cover" />
+      </figure>
+      <figure class="border border-white/10 overflow-hidden">
+        <img width="600" height="800" src="brand_assets/offer/bmw-x5-white-600.jpg" alt="White BMW X5 after a detail" loading="lazy" decoding="async" class="w-full object-cover" />
+      </figure>
+      <figure class="border border-white/10 overflow-hidden">
+        <img width="600" height="800" src="brand_assets/offer/mercedes-s63-studio-front-600.jpg" alt="Silver Mercedes-AMG S63 in the studio" loading="lazy" decoding="async" class="w-full object-cover" />
+      </figure>
+      <figure class="border border-white/10 overflow-hidden">
+        <img width="600" height="800" src="brand_assets/offer/subaru-wrx-front-gloss-600.jpg" alt="Blue Subaru WRX bonnet with the studio lights reflected in the paint" loading="lazy" decoding="async" class="w-full object-cover" />
+      </figure>
+      <figure class="border border-white/10 overflow-hidden">
+        <img width="600" height="800" src="brand_assets/offer/byd-sealion-cabin-600.jpg" alt="BYD Sealion cabin through the open driver's door" loading="lazy" decoding="async" class="w-full object-cover" />
+      </figure>
+      <figure class="border border-white/10 overflow-hidden">
+        <img width="600" height="800" src="brand_assets/offer/tesla-model-y-cabin-600.jpg" alt="Tesla Model Y cabin after an interior detail" loading="lazy" decoding="async" class="w-full object-cover" />
+      </figure>
+      <figure class="border border-white/10 overflow-hidden">
+        <img width="600" height="800" src="brand_assets/offer/audi-s7-quilted-leather-600.jpg" alt="Audi S7 quilted leather seat close up" loading="lazy" decoding="async" class="w-full object-cover" />
+      </figure>
+      <figure class="border border-white/10 overflow-hidden">
+        <img width="640" height="800" src="brand_assets/offer/mercedes-gle-studio-front-600.jpg" alt="Black Mercedes-Benz GLE under the studio lights" loading="lazy" decoding="async" class="w-full object-cover" />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="py-20 md:py-28">
+  <div class="container-x">
+    <div class="max-w-2xl mb-14">
+      <div class="tagline mb-4">Google reviews</div>
+      <h2 class="text-3xl md:text-5xl mb-5 uppercase leading-tight">Rated 5.0 on Google</h2>
+      <p class="text-neutral-400 text-lg leading-relaxed">A five star rating across more than 100 Google reviews. These are customers' own words.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="service-card flex flex-col justify-between gap-5">
+        <div>
+          <div class="offer-stars mb-4" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div>
+          <p class="text-neutral-200 leading-relaxed">"...WOW! We couldn't be happier with the results. The shine, the feel and the overall finish are amazing."</p>
+        </div>
+        <div class="text-sm"><span class="text-white font-semibold">Tracy</span><span class="text-neutral-500"> &middot; Google review</span></div>
+      </div>
+      <div class="service-card flex flex-col justify-between gap-5">
+        <div>
+          <div class="offer-stars mb-4" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div>
+          <p class="text-neutral-200 leading-relaxed">"...He took care of both the inside and outside of my car and the result was better than I expected."</p>
+        </div>
+        <div class="text-sm"><span class="text-white font-semibold">Steven</span><span class="text-neutral-500"> &middot; Google review</span></div>
+      </div>
+      <div class="service-card flex flex-col justify-between gap-5">
+        <div>
+          <div class="offer-stars mb-4" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div>
+          <p class="text-neutral-200 leading-relaxed">"...I knew based on the reviews I read it was going to be great but the end result was incredible. Couldn't recommend it more!!!"</p>
+        </div>
+        <div class="text-sm"><span class="text-white font-semibold">Jules</span><span class="text-neutral-500"> &middot; Google review</span></div>
+      </div>
+      <div class="service-card flex flex-col justify-between gap-5">
+        <div>
+          <div class="offer-stars mb-4" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div>
+          <p class="text-neutral-200 leading-relaxed">"...It's hard to find places that genuinely care about the quality of their work, so I really appreciated that."</p>
+        </div>
+        <div class="text-sm"><span class="text-white font-semibold">Nisura</span><span class="text-neutral-500"> &middot; Google review</span></div>
+      </div>
+      <div class="service-card flex flex-col justify-between gap-5">
+        <div>
+          <div class="offer-stars mb-4" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div>
+          <p class="text-neutral-200 leading-relaxed">"...Because you understand how much our rides mean to us, the level of care and precision in your work is next level."</p>
+        </div>
+        <div class="text-sm"><span class="text-white font-semibold">Raf</span><span class="text-neutral-500"> &middot; Google review</span></div>
+      </div>
+      <div class="service-card flex flex-col justify-between gap-5">
+        <div>
+          <div class="offer-stars mb-4" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div>
+          <p class="text-neutral-200 leading-relaxed">"...His service was beyond exceptional as he did it in a very timely manner. We were quite impressed with his work and service..."</p>
+        </div>
+        <div class="text-sm"><span class="text-white font-semibold">Mahmut</span><span class="text-neutral-500"> &middot; Google review</span></div>
+      </div>
+    </div>
+    <div class="mt-10">
+      <a href="https://maps.app.goo.gl/zjQsW3KK7zboiCJX7" target="_blank" rel="noopener" class="btn btn-secondary">Read more reviews on Google</a>
+    </div>
+  </div>
+</section>
 
 <section class="py-20 md:py-28 bg-[#0a0a0a]">
   <div class="container-x">
@@ -500,102 +617,7 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<section class="py-20 md:py-28">
-  <div class="container-x">
-    <div class="max-w-2xl mb-10">
-      <div class="tagline mb-4">Recent work</div>
-      <h2 class="text-3xl md:text-5xl mb-5 uppercase leading-tight">Cars from the studio</h2>
-      <p class="text-neutral-400 text-lg leading-relaxed">Every car here was done by Dylan at the Cranbourne North studio. No stock photos.</p>
-    </div>
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      <figure class="border border-white/10 overflow-hidden">
-        <img width="600" height="800" src="brand_assets/offer/byd-sealion-studio-front-600.jpg" alt="Blue BYD Sealion under the hexagon lights in the Cranbourne North studio" loading="lazy" decoding="async" class="w-full object-cover" />
-      </figure>
-      <figure class="border border-white/10 overflow-hidden">
-        <img width="600" height="800" src="brand_assets/offer/bmw-x5-white-600.jpg" alt="White BMW X5 after a detail" loading="lazy" decoding="async" class="w-full object-cover" />
-      </figure>
-      <figure class="border border-white/10 overflow-hidden">
-        <img width="600" height="800" src="brand_assets/offer/mercedes-s63-studio-front-600.jpg" alt="Silver Mercedes-AMG S63 in the studio" loading="lazy" decoding="async" class="w-full object-cover" />
-      </figure>
-      <figure class="border border-white/10 overflow-hidden">
-        <img width="600" height="800" src="brand_assets/offer/subaru-wrx-front-gloss-600.jpg" alt="Blue Subaru WRX bonnet with the studio lights reflected in the paint" loading="lazy" decoding="async" class="w-full object-cover" />
-      </figure>
-      <figure class="border border-white/10 overflow-hidden">
-        <img width="600" height="800" src="brand_assets/offer/byd-sealion-cabin-600.jpg" alt="BYD Sealion cabin through the open driver's door" loading="lazy" decoding="async" class="w-full object-cover" />
-      </figure>
-      <figure class="border border-white/10 overflow-hidden">
-        <img width="600" height="800" src="brand_assets/offer/tesla-model-y-cabin-600.jpg" alt="Tesla Model Y cabin after an interior detail" loading="lazy" decoding="async" class="w-full object-cover" />
-      </figure>
-      <figure class="border border-white/10 overflow-hidden">
-        <img width="600" height="800" src="brand_assets/offer/audi-s7-quilted-leather-600.jpg" alt="Audi S7 quilted leather seat close up" loading="lazy" decoding="async" class="w-full object-cover" />
-      </figure>
-      <figure class="border border-white/10 overflow-hidden">
-        <img width="640" height="800" src="brand_assets/offer/mercedes-gle-studio-front-600.jpg" alt="Black Mercedes-Benz GLE under the studio lights" loading="lazy" decoding="async" class="w-full object-cover" />
-      </figure>
-    </div>
-  </div>
-</section>
-
 <section class="py-20 md:py-28 bg-[#0a0a0a]">
-  <div class="container-x">
-    <div class="max-w-2xl mb-14">
-      <div class="tagline mb-4">Google reviews</div>
-      <h2 class="text-3xl md:text-5xl mb-5 uppercase leading-tight">Rated 5.0 on Google</h2>
-      <p class="text-neutral-400 text-lg leading-relaxed">A five star rating across more than 100 Google reviews. These are customers' own words.</p>
-    </div>
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="service-card flex flex-col justify-between gap-5">
-        <div>
-          <div class="offer-stars mb-4" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div>
-          <p class="text-neutral-200 leading-relaxed">"...WOW! We couldn't be happier with the results. The shine, the feel and the overall finish are amazing."</p>
-        </div>
-        <div class="text-sm"><span class="text-white font-semibold">Tracy</span><span class="text-neutral-500"> &middot; Google review</span></div>
-      </div>
-      <div class="service-card flex flex-col justify-between gap-5">
-        <div>
-          <div class="offer-stars mb-4" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div>
-          <p class="text-neutral-200 leading-relaxed">"...He took care of both the inside and outside of my car and the result was better than I expected."</p>
-        </div>
-        <div class="text-sm"><span class="text-white font-semibold">Steven</span><span class="text-neutral-500"> &middot; Google review</span></div>
-      </div>
-      <div class="service-card flex flex-col justify-between gap-5">
-        <div>
-          <div class="offer-stars mb-4" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div>
-          <p class="text-neutral-200 leading-relaxed">"...I knew based on the reviews I read it was going to be great but the end result was incredible. Couldn't recommend it more!!!"</p>
-        </div>
-        <div class="text-sm"><span class="text-white font-semibold">Jules</span><span class="text-neutral-500"> &middot; Google review</span></div>
-      </div>
-      <div class="service-card flex flex-col justify-between gap-5">
-        <div>
-          <div class="offer-stars mb-4" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div>
-          <p class="text-neutral-200 leading-relaxed">"...It's hard to find places that genuinely care about the quality of their work, so I really appreciated that."</p>
-        </div>
-        <div class="text-sm"><span class="text-white font-semibold">Nisura</span><span class="text-neutral-500"> &middot; Google review</span></div>
-      </div>
-      <div class="service-card flex flex-col justify-between gap-5">
-        <div>
-          <div class="offer-stars mb-4" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div>
-          <p class="text-neutral-200 leading-relaxed">"...Because you understand how much our rides mean to us, the level of care and precision in your work is next level."</p>
-        </div>
-        <div class="text-sm"><span class="text-white font-semibold">Raf</span><span class="text-neutral-500"> &middot; Google review</span></div>
-      </div>
-      <div class="service-card flex flex-col justify-between gap-5">
-        <div>
-          <div class="offer-stars mb-4" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div>
-          <p class="text-neutral-200 leading-relaxed">"...His service was beyond exceptional as he did it in a very timely manner. We were quite impressed with his work and service..."</p>
-        </div>
-        <div class="text-sm"><span class="text-white font-semibold">Mahmut</span><span class="text-neutral-500"> &middot; Google review</span></div>
-      </div>
-    </div>
-    <div class="mt-10">
-      <a href="https://maps.app.goo.gl/zjQsW3KK7zboiCJX7" target="_blank" rel="noopener" class="btn btn-secondary">Read more reviews on Google</a>
-    </div>
-  </div>
-</section>
-
-<section class="py-20 md:py-28">
   <div class="container-x grid lg:grid-cols-5 gap-12 lg:gap-16 items-center">
     <div class="lg:col-span-2">
       <figure class="border border-white/10 overflow-hidden">
@@ -616,8 +638,6 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
     </div>
   </div>
 </section>
-
-<div class="section-divider"></div>
 
 <section class="py-20 md:py-28">
   <div class="container-x">
@@ -814,24 +834,14 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
         </div>
         <div class="grid sm:grid-cols-2 gap-4">
           <label class="block">
-            <span class="block text-xs uppercase tracking-[0.16em] text-neutral-600 mb-1.5 font-semibold">Vehicle type</span>
-            <select name="vehicle_type" class="form-input">
-              <option value="">Select</option>
-              <option>Hatch / Sedan</option>
-              <option>SUV / 4WD</option>
-              <option>Ute</option>
-              <option>Other</option>
-            </select>
-          </label>
-          <label class="block">
             <span class="block text-xs uppercase tracking-[0.16em] text-neutral-600 mb-1.5 font-semibold">Suburb</span>
             <input type="text" name="suburb" class="form-input" placeholder="e.g. Berwick" />
           </label>
+          <label class="block">
+            <span class="block text-xs uppercase tracking-[0.16em] text-neutral-600 mb-1.5 font-semibold">Email (optional)</span>
+            <input type="email" name="email" autocomplete="email" class="form-input" placeholder="you@example.com" />
+          </label>
         </div>
-        <label class="block">
-          <span class="block text-xs uppercase tracking-[0.16em] text-neutral-600 mb-1.5 font-semibold">Email (optional)</span>
-          <input type="email" name="email" autocomplete="email" class="form-input" placeholder="you@example.com" />
-        </label>
         <label class="block">
           <span class="block text-xs uppercase tracking-[0.16em] text-neutral-600 mb-1.5 font-semibold">Message (optional)</span>
           <textarea name="message" rows="4" class="form-input" placeholder="Anything Dylan should know, e.g. interested in tint too."></textarea>
@@ -846,6 +856,26 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
 </section>
 
 </main>
+
+<div class="offer-sticky" id="offer-sticky">
+  <a href="tel:0449801505" class="btn btn-secondary">Call Dylan</a>
+  <a href="#enquire" class="btn btn-primary">Claim $990 offer</a>
+</div>
+<script>
+(function(){
+  var bar = document.getElementById('offer-sticky');
+  var ctas = document.querySelector('.offer-ctas');
+  var form = document.querySelector('#enquire form');
+  if (!bar || !ctas || !form) return;
+  if (!('IntersectionObserver' in window)) { bar.classList.add('is-on'); return; }
+  var ctasOn = true, formOn = false;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.target === ctas) ctasOn = e.isIntersecting; else formOn = e.isIntersecting; });
+    bar.classList.toggle('is-on', !ctasOn && !formOn);
+  });
+  io.observe(ctas); io.observe(form);
+})();
+</script>
 
 <footer class="bg-black border-t border-white/10">
   <div class="container-x py-14 grid md:grid-cols-4 gap-10">
