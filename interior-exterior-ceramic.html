@@ -158,7 +158,24 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
   @media (max-width: 639px) { .offer-ctas .btn { width: 100%; } }
   .offer-rating { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; font-size: 0.95rem; color: var(--muted); }
   .offer-rating strong { color: #fff; font-weight: 600; }
-  #reviews, #enquire { scroll-margin-top: 1rem; }
+  #reviews, #enquire, #claim { scroll-margin-top: 1rem; }
+  /* Short form in the hero: under the buttons on phones, beside the copy on desktop */
+  .offer-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .offer-quick { background: #fff; color: #111; padding: 1.5rem 1.25rem; max-width: 42rem; width: 100%; }
+  .offer-quick h2 { font-size: 1.3rem; line-height: 1.2; margin-bottom: 0.35rem; }
+  .offer-quick p { color: #525252; font-size: 0.9rem; line-height: 1.5; }
+  .offer-quick form { display: grid; gap: 0.75rem; margin-top: 1rem; }
+  .offer-quick label span { display: block; margin-bottom: 0.3rem; font-size: 0.85rem; font-weight: 600; color: #262626; }
+  .offer-quick .btn { width: 100%; box-shadow: none; }
+  .offer-quick .offer-quick-note { font-size: 0.8rem; }
+  @media (max-width: 767px) { .form-input { font-size: 16px; } }
+  @media (min-width: 1024px) {
+    .offer-hero-grid { grid-template-columns: minmax(0, 1fr) 400px; grid-template-areas: "copy form" "bonus form"; column-gap: 3.5rem; align-items: start; }
+    .offer-hero-copy { grid-area: copy; }
+    .offer-hero-grid .offer-bonus { grid-area: bonus; }
+    .offer-quick { grid-area: form; padding: 2rem; }
+    .offer-hero-copy h1 { font-size: clamp(2.75rem, 4.7vw, 4rem); }
+  }
   .offer-sticky { display: none; }
   @media (max-width: 767px) {
     body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
@@ -358,8 +375,8 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
 <section class="relative hero-bg overflow-hidden">
   <img width="1200" height="1500" src="brand_assets/mercedes-gle-studio-front.jpeg" srcset="brand_assets/offer/mercedes-gle-studio-front-600.jpg 640w, brand_assets/offer/mercedes-gle-studio-front-800.jpg 800w, brand_assets/mercedes-gle-studio-front.jpeg 1200w" sizes="100vw" alt="" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
   <div class="offer-scrim" aria-hidden="true"></div>
-  <div class="relative z-10 container-x offer-hero-pad">
-    <div class="max-w-3xl">
+  <div class="relative z-10 container-x offer-hero-pad offer-hero-grid">
+    <div class="max-w-3xl offer-hero-copy">
       <div class="tagline mb-5">Melbourne's South East &middot; New and newer cars</div>
       <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] mb-6">
         Interior &amp; Exterior Ceramic Coating<br class="hidden sm:block" />
@@ -369,7 +386,7 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
         Deep gloss outside, everyday protection inside. Dylan does every car himself at the Cranbourne North studio.
       </p>
       <div class="offer-ctas">
-        <a href="#enquire" class="btn btn-primary">Claim my $990 offer</a>
+        <a href="#claim" data-claim="hero" class="btn btn-primary">Claim my $990 offer</a>
         <a href="tel:0449801505" class="btn btn-secondary">Call Dylan 0449 801 505</a>
       </div>
       <a href="#reviews" class="offer-rating">
@@ -377,7 +394,24 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
         <span><strong>5.0</strong> from 100+ Google reviews</span>
       </a>
       <p class="text-sm text-neutral-400 mt-3">Limited to the next 5 customers. Nothing is paid online.</p>
-      <div class="sub-card offer-bonus p-6 mt-8 max-w-2xl">
+    </div>
+    <div class="offer-quick" id="claim">
+      <h2>Claim the $990 offer</h2>
+      <p>Dylan gets back to you to confirm the package and a date.</p>
+      <form id="ceramic-offer-top" action="https://formspree.io/f/mojrwrgw" method="POST">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <input type="hidden" name="_subject" value="New $990 ceramic coating enquiry from radiantridesautocare.com.au" />
+        <input type="hidden" name="_next" value="https://www.radiantridesautocare.com.au/thank-you" />
+        <input type="hidden" name="_source_page" value="interior-exterior-ceramic" />
+        <input type="hidden" name="service_interest" value="Interior and exterior ceramic coating, $990 offer + free wheel ceramic" />
+        <label><span>Name</span><input type="text" name="name" required autocomplete="name" class="form-input" placeholder="Your name" /></label>
+        <label><span>Phone</span><input type="tel" name="phone" required autocomplete="tel" class="form-input" placeholder="0400 000 000" /></label>
+        <label><span>Car and year</span><input type="text" name="vehicle" required class="form-input" placeholder="e.g. 2024 Toyota RAV4" /></label>
+        <button type="submit" class="btn btn-primary">Claim my $990 offer</button>
+        <p class="offer-quick-note">Nothing is paid online. Sending this does not lock in a place.</p>
+      </form>
+    </div>
+    <div class="sub-card offer-bonus p-6 max-w-2xl">
         <div class="flex items-start gap-4">
           <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v5.8M12 15.2V21M3 12h5.8M15.2 12H21"/></svg></div>
           <div>
@@ -385,7 +419,6 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
             <p class="text-neutral-300 text-sm leading-relaxed">Book this offer and your wheels are ceramic coated as well, at no extra cost.</p>
           </div>
         </div>
-      </div>
     </div>
   </div>
 </section>
@@ -413,7 +446,7 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
           <li class="flex justify-between border-b border-white/10 pb-3"><span class="text-neutral-400">Where</span><span class="font-semibold">Cranbourne North studio</span></li>
           <li class="flex justify-between"><span class="text-neutral-400">Spots</span><span class="font-semibold">Next 5 customers</span></li>
         </ul>
-        <a href="#enquire" class="btn btn-primary w-full mt-6">Claim my $990 offer</a>
+        <a href="#claim" data-claim="glance" class="btn btn-primary w-full mt-6">Claim my $990 offer</a>
       </div>
     </aside>
   </div>
@@ -567,7 +600,7 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
             <div class="feature-row"><svg class="feature-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Aftercare pack and warranty card</div>
             <div class="feature-row"><svg class="feature-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><span class="text-white font-semibold">Free</span> wheel ceramic coating when you book</span></div>
           </div>
-          <a href="#enquire" class="btn btn-primary w-full">Claim my $990 offer</a>
+          <a href="#claim" data-claim="package" class="btn btn-primary w-full">Claim my $990 offer</a>
           <p class="text-neutral-500 text-xs leading-relaxed mt-4 text-center">Limited to the next 5 customers. Exterior glass and window tint are not included. Want tint too? Ask Dylan about bundle pricing.</p>
         </div>
       </div>
@@ -753,7 +786,7 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
     <h2 class="text-3xl md:text-5xl text-white mb-4">Ready to claim your $990 ceramic coating?</h2>
     <p class="text-white/90 max-w-2xl mx-auto text-lg mb-7">Tell us about the car and Dylan will confirm the package, your free wheel ceramic and a date. Limited to the next 5 customers.</p>
     <div class="flex flex-wrap gap-3 justify-center">
-      <a href="#enquire" class="btn btn-dark">Claim my $990 offer</a>
+      <a href="#claim" data-claim="banner" class="btn btn-dark">Claim my $990 offer</a>
       <a href="tel:0449801505" class="btn btn-secondary">Call 0449 801 505</a>
     </div>
   </div>
@@ -859,21 +892,28 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
 
 <div class="offer-sticky" id="offer-sticky">
   <a href="tel:0449801505" class="btn btn-secondary">Call Dylan</a>
-  <a href="#enquire" class="btn btn-primary">Claim $990 offer</a>
+  <a href="#claim" data-claim="sticky" class="btn btn-primary">Claim $990 offer</a>
 </div>
 <script>
 (function(){
-  var bar = document.getElementById('offer-sticky');
-  var ctas = document.querySelector('.offer-ctas');
-  var form = document.querySelector('#enquire form');
-  if (!bar || !ctas || !form) return;
-  if (!('IntersectionObserver' in window)) { bar.classList.add('is-on'); return; }
-  var ctasOn = true, formOn = false;
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if (e.target === ctas) ctasOn = e.isIntersecting; else formOn = e.isIntersecting; });
-    bar.classList.toggle('is-on', !ctasOn && !formOn);
+  // GA4 only: which Claim button was tapped (link_id is a built-in GA4 dimension). Not a lead event.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[data-claim]') : null;
+    if (a && typeof window.gtag === 'function') window.gtag('event', 'claim_tap', {send_to: 'G-C62DXBY0EC', link_id: 'claim-' + a.getAttribute('data-claim')});
   });
-  io.observe(ctas); io.observe(form);
+  var bar = document.getElementById('offer-sticky');
+  var watch = document.querySelectorAll('.offer-ctas, #ceramic-offer-top, #ceramic-offer');
+  if (!bar || !watch.length) return;
+  if (!('IntersectionObserver' in window)) { bar.classList.add('is-on'); return; }
+  var shown = [];
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      shown = shown.filter(function(t){ return t !== e.target; });
+      if (e.isIntersecting) shown.push(e.target);
+    });
+    bar.classList.toggle('is-on', !shown.length);
+  });
+  watch.forEach(function(el){ io.observe(el); });
 })();
 </script>
 
