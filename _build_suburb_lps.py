@@ -319,7 +319,7 @@ SERVICES = {
                     "Pre-foam and decontamination wash",
                     "Clay bar removes bonded contamination",
                     "Single stage machine polish",
-                    "Choice of spray wax or ceramic sealant",
+                    "Ceramic spray sealant (3 to 6 months)",
                     "Wheels cleaned, tyres dressed, windows",
                 ],
             },
@@ -331,7 +331,7 @@ SERVICES = {
                     "Everything in Paint Correction",
                     "Multi-stage cut and polish",
                     "Multi-year ceramic coating applied",
-                    "3 to 8 year longevity depending on product",
+                    "1, 3, 5 or 8 year options",
                     "Best fit for long-hold ownership",
                 ],
             },
@@ -584,6 +584,7 @@ PAGES = [
             ("Ceramic coating Berwick", "/ceramic-coating-berwick"),
             ("Paint correction Berwick", "/paint-correction-berwick"),
             ("Car detailing Cranbourne", "/car-detailing-cranbourne"),
+            ("Ceramic coating Melbourne", "/ceramic-coating"),
             ("All packages", "/packages"),
         ],
         "faq_extra": [
@@ -735,6 +736,7 @@ PAGES = [
             ("Leather reconditioning Cranbourne", "/leather-reconditioning-cranbourne"),
             ("Car detailing Cranbourne", "/car-detailing-cranbourne"),
             ("Ceramic coating Clyde North", "/ceramic-coating-clyde-north"),
+            ("Ceramic coating Melbourne", "/ceramic-coating"),
             ("All packages", "/packages"),
         ],
         "faq_extra": [
@@ -749,6 +751,11 @@ PAGES = [
         "service": "ceramic-coating",
         "suburb": "Melbourne",
         "slug": "ceramic-coating-melbourne",
+        "head_title": "Driving Across Melbourne for a Ceramic Coat | Radiant Rides",
+        "head_desc": "Is it worth crossing Melbourne for a ceramic coating? Drive times to our Cranbourne North studio, how drop-off works and when to book closer to home.",
+        "h1_html": "Worth the drive<br class=\"hidden sm:block\" />\n        <span>across Melbourne?</span>",
+        "intro_h2": "What brings people across town",
+        "faq_h2": "Coming from across town - FAQs",
         "copy_overrides": {
             "tiers_intro": "Entry-level sealant through to a full multi-year ceramic. If you are driving in from the other side of town it is worth settling the tier on the phone first, so the car goes straight onto the right job on the day.",
         },
@@ -757,6 +764,7 @@ PAGES = [
         "geo_lat": "-37.8136",
         "geo_lon": "144.9631",
         "intro_paragraphs": [
+            "This page is for people coming from further out. For prices, coating options and how the work is done, start with <a href=\"/ceramic-coating\" class=\"text-white\" style=\"text-decoration:underline;text-underline-offset:3px\">ceramic coating Melbourne</a>.",
             "Melbourne weather is the reason paint here ages the way it does. Summer sun sits on a parked bonnet for eight hours at a stretch, bayside air carries salt, the inner east drops sap through half the year, and every freeway run lays down a film of fine grit. None of it announces itself. You notice it the first time you park a five-year-old car next to a new one in the same colour.",
             "A ceramic coating is a silica layer cured into the factory clear coat rather than laid on top of it, which is why it keeps working for years where a wax is gone in weeks. Contamination sits on the coating instead of bonding to the paint, rain sheets off rather than beading and drying into spots, and the UV barrier slows the oxidation that turns a dark car chalky. On a Melbourne daily driver it is the cheapest protection against the thing that actually costs money later, which is resale.",
             "Every coating is applied in the studio at Cranbourne North, in Melbourne's south-east. That is not a convenience, it is a requirement. Bonding needs clean air, a stable temperature and lighting hard enough to expose defects before the coating locks them in, and none of that exists in a driveway. From the CBD it is about 45 minutes down EastLink or the M1, and considerably less from the south-east. Paint Enhancement with a sealant usually goes home the same afternoon; a full correct-and-coat stays with us a day or two.",
@@ -770,11 +778,12 @@ PAGES = [
             ("Ceramic coating Cranbourne", "/ceramic-coating-cranbourne"),
             ("Ceramic coating Berwick", "/ceramic-coating-berwick"),
             ("Paint correction", "/paint-correction"),
+            ("Ceramic coating Melbourne", "/ceramic-coating"),
             ("All packages", "/packages"),
         ],
         "faq_extra": [
             ("Are you mobile? Can you come to me in Melbourne?", "Not for coating. The bonding stage is unforgiving - airborne dust, a humidity swing or poor light all end up sealed permanently under the ceramic - so every coating is applied at the Cranbourne North studio. It is roughly 45 minutes from the CBD via EastLink or the M1. <strong>Mobile headlight restoration</strong> is the one service that does travel, as a separate add-on."),
-            ("How much is ceramic coating in Melbourne?", "Pricing starts at $350 for Paint Enhancement finished with a ceramic sealant, and from $1,100 for the full multi-year system where the paint is corrected first and coated over the top. Where a car lands inside that comes down to its size, the condition of the paint and how long you plan to keep it, so we confirm the figure once we have seen it."),
+            ("What does it cost?", "Pricing starts at $350 for Paint Enhancement finished with a ceramic sealant, and from $1,100 for the full multi-year system where the paint is corrected first and coated over the top. Where a car lands inside that comes down to its size, the condition of the paint and how long you plan to keep it, so we confirm the figure once we have seen it."),
             ("Is it worth driving across Melbourne for a coating?", "That is your call, and it depends on the tier. For a sealant on a tidy car, probably not - book something closer. For a full correction and multi-year coating the car is with us for a day or two either way, so the drive happens twice on a job that lasts years. Most of our out-of-area work is the second kind."),
         ],
     },
@@ -956,9 +965,15 @@ def build_page(page):
     suburb = page["suburb"]
     slug = page["slug"]
     canonical = f"{SITE}/{slug}"
-    title = f"{s['label']} {suburb} | Radiant Rides AutoCare"
-    description = f"Professional {s['label'].lower()} for {suburb} drivers. {s['label']} at our Cranbourne North studio, {page['drive_min']} minutes from {suburb}. Enquire today."
-    og_short = f"{s['label']} {suburb} | Radiant Rides AutoCare"
+    # head_title / head_desc / h1_html / intro_h2 / faq_h2 let a page step off its own head term
+    # (Melbourne: the /ceramic-coating hub owns "ceramic coating melbourne").
+    title = page.get("head_title") or f"{s['label']} {suburb} | Radiant Rides AutoCare"
+    description = page.get("head_desc") or f"Professional {s['label'].lower()} for {suburb} drivers. {s['label']} at our Cranbourne North studio, {page['drive_min']} minutes from {suburb}. Enquire today."
+    og_short = title
+    h1_html = page.get("h1_html") or f"""{s['label']}<br class="hidden sm:block" />
+        <span>in {suburb}</span>"""
+    intro_h2 = page.get("intro_h2") or f"Why {suburb} drivers book {s['label'].lower()}"
+    faq_h2 = page.get("faq_h2") or f"{s['label']} {suburb} - FAQs"
     og_desc = f"{s['label']} for {suburb} drivers. Booked in at our Cranbourne North studio, {page['drive_min']} minutes from {suburb}."
 
     faq_combined = s["faq_default"] + page.get("faq_extra", [])
@@ -1093,8 +1108,7 @@ def build_page(page):
     <div class="max-w-3xl">
       <div class="tagline mb-5">Serving {suburb} from Cranbourne North</div>
       <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] mb-6">
-        {s['label']}<br class="hidden sm:block" />
-        <span>in {suburb}</span>
+        {h1_html}
       </h1>
       <p class="text-lg md:text-xl text-neutral-300 max-w-2xl mb-9 leading-relaxed">
         Professional {s['label'].lower()} for {suburb} drivers. Booked in at our Cranbourne North studio, {page['drive_min']} minutes from {suburb}.
@@ -1111,7 +1125,7 @@ def build_page(page):
   <div class="container-x grid lg:grid-cols-5 gap-12 lg:gap-16">
     <div class="lg:col-span-3">
       <div class="tagline mb-4">{suburb} {s['tagline_short']}</div>
-      <h2 class="text-3xl md:text-5xl mb-7 uppercase leading-tight">Why {suburb} drivers book {s['label'].lower()}</h2>
+      <h2 class="text-3xl md:text-5xl mb-7 uppercase leading-tight">{intro_h2}</h2>
       <div class="space-y-5 text-neutral-300 text-lg leading-relaxed">
         {intro_paras_html}
       </div>
@@ -1224,7 +1238,7 @@ def build_page(page):
   <div class="container-x max-w-3xl">
     <div class="text-center mb-14">
       <div class="tagline mb-4">FAQs</div>
-      <h2 class="text-3xl md:text-5xl">{s['label']} {suburb} - FAQs</h2>
+      <h2 class="text-3xl md:text-5xl">{faq_h2}</h2>
     </div>
     <div class="faq">
 {faq_html}
