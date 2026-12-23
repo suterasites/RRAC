@@ -19,3 +19,6 @@ temporary screenshots/
 
 # Internal notes. The host publishes everything tracked here, so this stays local.
 CLAUDE.md
+
+# Source video masters (hundreds of MB, over Cloudflare Pages' 25 MB file cap). The web cuts live in assets/hero/.
+assets/RADIANT RIDES EDIT*.mp4

@@ -83,7 +83,8 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-<link rel="preload" as="image" href="brand_assets/skyline-r32-sunset.jpeg" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/hero/radiant-hero-poster-mobile.jpg" media="(max-width: 767px)" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/hero/radiant-hero-poster.jpg" media="(min-width: 768px)" fetchpriority="high" />
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" /></noscript>
 
 <script type="application/ld+json">
@@ -108,6 +109,116 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
 </script>
 
 <link rel="stylesheet" href="assets/site.css" />
+<style>
+  /* Video hero: full-bleed studio film, copy bottom-left, one pill CTA bottom-right */
+  .vhero {
+    --vhero-offset: 76px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #060606;
+    height: calc(100vh - var(--vhero-offset));
+    height: calc(100svh - var(--vhero-offset));
+    min-height: 34rem;
+  }
+  @media (min-width: 768px) { .vhero { --vhero-offset: 143px; min-height: 30rem; } }
+  @media (min-width: 1024px) { .vhero { --vhero-offset: 158px; } }
+
+  .vhero-media, .vhero-media picture { position: absolute; inset: 0; z-index: -2; }
+  .vhero-poster, .vhero-video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+  }
+  .vhero-video { opacity: 0; transition: opacity .9s ease; }
+  .vhero.is-playing .vhero-video { opacity: 1; }
+
+  /* Shade: top for the nav, bottom-left for the copy. Flat black only. */
+  .vhero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 26%),
+      linear-gradient(0deg, #000 0%, rgba(0,0,0,.6) 30%, rgba(0,0,0,0) 64%),
+      linear-gradient(90deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,0) 60%);
+  }
+
+  .vhero-inner {
+    height: 100%;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding-bottom: 2.5rem;
+  }
+  @media (min-width: 768px) { .vhero-inner { padding-bottom: clamp(4rem, 14vh, 9.5rem); } }
+  @media (min-width: 1024px) { .vhero-inner { padding-inline: 4.25rem; } }
+
+  .vhero-row { display: flex; flex-direction: column; gap: 1.75rem; }
+  @media (min-width: 1024px) {
+    .vhero-row { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 3rem; }
+  }
+
+  .vhero-copy { max-width: 52rem; }
+  .vhero-title {
+    font-family: 'Sora', 'Inter', sans-serif;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    font-size: clamp(2.1rem, 0.9rem + 3.2vw, 3.4rem);
+    text-wrap: balance;
+    color: #fff;
+    margin: 0;
+    text-shadow: 0 1px 18px rgba(0,0,0,.28);
+  }
+  .vhero-sub {
+    margin-top: 1.25rem;
+    max-width: 34rem;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: rgba(255,255,255,.84);
+    text-shadow: 0 1px 10px rgba(0,0,0,.4);
+  }
+  @media (min-width: 768px) { .vhero-sub { margin-top: 1.6rem; font-size: 1.2rem; } }
+
+  .vhero-actions { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-shrink: 0; }
+  @media (min-width: 1024px) { .vhero-actions { justify-content: flex-end; } .vhero-toggle { order: -1; } }
+
+  .vhero-cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 3rem; padding: 0 1.5rem;
+    border-radius: 999px;
+    background: #fff; color: #0a0a0a;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 500; font-size: 1rem; letter-spacing: -0.005em;
+    white-space: nowrap;
+    transition: background .2s ease;
+  }
+  .vhero-cta:hover { background: #e9e9e9; }
+  .vhero-cta:focus-visible, .vhero-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+  .vhero-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 3rem; height: 3rem; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.32);
+    background: rgba(0,0,0,.28);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    color: #fff;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .vhero-toggle:hover { border-color: rgba(255,255,255,.6); background: rgba(0,0,0,.4); }
+  .vhero-toggle svg { width: 14px; height: 14px; }
+  .vhero-toggle .i-play { display: none; }
+  .vhero-toggle.is-paused .i-play { display: block; }
+  .vhero-toggle.is-paused .i-pause { display: none; }
+  .vhero-toggle[hidden] { display: none; }
+
+  @keyframes vhero-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .vhero-title, .vhero-sub, .vhero-actions { animation: vhero-rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .vhero-sub { animation-delay: .12s; }
+  .vhero-actions { animation-delay: .24s; }
+  @media (prefers-reduced-motion: reduce) {
+    .vhero-title, .vhero-sub, .vhero-actions { animation: none; }
+    .vhero-video { transition: none; }
+  }
+</style>
   <!-- Sutera lead events (GA4) -->
   <script>/* SUTERA_LEAD_EVENTS */
   (function(){
@@ -306,25 +417,77 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
 
 <!-- Hero -->
 <main id="main">
-<section class="relative hero-bg overflow-hidden hero-overlap">
-  <img width="1320" height="1759" src="brand_assets/skyline-r32-sunset.jpeg" alt="" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
-  <div class="relative z-10 container-x hero-pad">
-    <div class="max-w-3xl">
-      <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] mb-6">
-        Professional Car Detailing<br class="hidden sm:block" />
-        <span>in Cranbourne North</span>
-      </h1>
-      <p class="text-lg md:text-xl text-neutral-300 max-w-2xl mb-9 leading-relaxed">
-        Your car deserves a Radiant touch.<br />
-        We handle the details so you don't have to.
-      </p>
-      <div class="flex flex-wrap gap-3">
-        <a href="/contact" class="btn btn-primary">Enquire now</a>
-        <a href="/packages" class="btn btn-secondary">View Packages</a>
+<section class="vhero hero-overlap" aria-label="Radiant Rides AutoCare">
+  <div class="vhero-media" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 767px)" srcset="assets/hero/radiant-hero-poster-mobile.jpg" width="720" height="1280" />
+      <img src="assets/hero/radiant-hero-poster.jpg" width="1920" height="1080" alt="" fetchpriority="high" decoding="async" class="vhero-poster" />
+    </picture>
+    <video class="vhero-video" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"
+      data-src-desktop="assets/hero/radiant-hero-1080.mp4"
+      data-src-mobile="assets/hero/radiant-hero-mobile.mp4"></video>
+  </div>
+  <div class="container-x vhero-inner">
+    <div class="vhero-row">
+      <div class="vhero-copy">
+        <h1 class="vhero-title">
+          Professional Car Detailing<br class="hidden sm:block" />
+          in Cranbourne North
+        </h1>
+        <p class="vhero-sub">
+          Your car deserves a Radiant touch.<br />
+          We handle the details so you don't have to.
+        </p>
+      </div>
+      <div class="vhero-actions">
+        <a href="/contact" class="vhero-cta">Enquire now</a>
+        <button type="button" class="vhero-toggle" aria-label="Pause background video" hidden>
+          <svg class="i-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="1.5" width="3" height="11" rx=".6"/><rect x="8.5" y="1.5" width="3" height="11" rx=".6"/></svg>
+          <svg class="i-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3.5 1.9v10.2a.6.6 0 0 0 .9.5l8.1-5.1a.6.6 0 0 0 0-1L4.4 1.4a.6.6 0 0 0-.9.5z"/></svg>
+        </button>
       </div>
     </div>
   </div>
 </section>
+<script>
+  /* Hero video: picks the mobile or desktop cut, skips it on Save-Data, waits for a tap under reduced motion */
+  (function(){
+    var hero = document.querySelector('.vhero');
+    if (!hero) return;
+    var v = hero.querySelector('.vhero-video');
+    var btn = hero.querySelector('.vhero-toggle');
+    var conn = navigator.connection || {};
+    if (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
+    var src = window.matchMedia('(max-width: 767px)').matches ? v.getAttribute('data-src-mobile') : v.getAttribute('data-src-desktop');
+    var userPaused = false;
+    v.muted = true;
+    btn.hidden = false;
+    function show(playing){
+      btn.classList.toggle('is-paused', !playing);
+      btn.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
+    }
+    function start(){
+      if (!v.getAttribute('src')) v.src = src;
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){ show(false); });
+    }
+    v.addEventListener('playing', function(){ hero.classList.add('is-playing'); show(true); });
+    btn.addEventListener('click', function(){
+      if (v.paused) { userPaused = false; start(); show(true); }
+      else { userPaused = true; v.pause(); show(false); }
+    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { userPaused = true; show(false); return; }
+    start();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (userPaused) return;
+          if (e.isIntersecting) { if (v.paused) start(); } else if (!v.paused) v.pause();
+        });
+      }).observe(hero);
+    }
+  })();
+</script>
 
 <!-- Services -->
 <section class="py-20 md:py-28">
