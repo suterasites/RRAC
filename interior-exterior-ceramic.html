@@ -153,10 +153,10 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
   .offer-stars svg { width: 16px; height: 16px; }
   .offer-price { height: auto; }
   .offer-hero-pad { padding-top: 2.5rem; padding-bottom: 4rem; }
-  @media (min-width: 768px) { .offer-hero-pad { padding-top: 7rem; padding-bottom: 7rem; } }
+  @media (min-width: 768px) { .offer-hero-pad { padding-top: 4rem; padding-bottom: 5rem; } }
   .offer-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   @media (max-width: 639px) { .offer-ctas .btn { width: 100%; } }
-  .offer-rating { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; font-size: 0.95rem; color: var(--muted); }
+  .offer-rating { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.25rem; font-size: 0.95rem; color: #d4d4d4; }
   .offer-rating strong { color: #fff; font-weight: 600; }
   #reviews, #enquire, #claim { scroll-margin-top: 1rem; }
   /* Short form in the hero: under the buttons on phones, beside the copy on desktop */
@@ -175,6 +175,29 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
     .offer-hero-grid .offer-bonus { grid-area: bonus; }
     .offer-quick { grid-area: form; padding: 2rem; }
     .offer-hero-copy h1 { font-size: clamp(2.75rem, 4.7vw, 4rem); }
+  }
+  .offer-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.25rem; max-width: 34rem; }
+  .offer-shots img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); }
+  .offer-quote { margin: 1.1rem 0 0; padding-top: 1rem; border-top: 1px solid #e5e5e5; font-size: 0.9rem; line-height: 1.5; color: #262626; }
+  .offer-quote cite { display: block; margin-top: 0.35rem; font-style: normal; font-size: 0.8rem; color: #525252; }
+  /* Phones: offer, call button, rating and real cars on the first screen, then a shorter page */
+  @media (max-width: 767px) {
+    nav[aria-label="Breadcrumb"], .offer-glance { display: none; }
+    .offer-hero-pad { padding-top: 1.1rem; padding-bottom: 2.5rem; }
+    .offer-rating { margin-bottom: 0.7rem; }
+    .offer-hero-copy .offer-h1 { font-size: clamp(1.75rem, 8.4vw, 2.3rem); line-height: 1.08; margin-bottom: 0.7rem; }
+    .offer-hero-copy .offer-lead { font-size: 1rem; line-height: 1.5; margin-bottom: 1rem; color: #e5e5e5; }
+    .offer-ctas { gap: 0.6rem; }
+    .offer-shots { margin-top: 0.9rem; }
+    main > section.py-20 { padding-top: 3rem; padding-bottom: 3rem; }
+    main > section .mb-14, main > section .mb-10 { margin-bottom: 1.75rem; }
+    main .service-card { padding: 1.1rem 1.15rem; }
+    main > section .grid.gap-6, main > section .grid.gap-5 { gap: 0.75rem; }
+    main > section figure img { aspect-ratio: 1 / 1; }
+    main .service-card > .service-icon { float: left; width: 40px; height: 40px; margin: 0 0.9rem 0.4rem 0; }
+    main .service-card > .service-icon svg { width: 20px; height: 20px; }
+    main .service-card > .service-icon ~ h3 { line-height: 40px; }
+    main .service-card > .service-icon ~ p { clear: both; }
   }
   .offer-sticky { display: none; }
   @media (max-width: 767px) {
@@ -377,27 +400,31 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
   <div class="offer-scrim" aria-hidden="true"></div>
   <div class="relative z-10 container-x offer-hero-pad offer-hero-grid">
     <div class="max-w-3xl offer-hero-copy">
-      <div class="tagline mb-5">Melbourne's South East &middot; New and newer cars</div>
-      <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] mb-6">
+      <a href="#reviews" class="offer-rating">
+        <span class="offer-stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></span>
+        <span><strong>5.0</strong> from 100+ Google reviews</span>
+      </a>
+      <h1 class="offer-h1 text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] mb-6">
         Interior &amp; Exterior Ceramic Coating<br class="hidden sm:block" />
         <span class="brand-gradient-text">For $990</span>
       </h1>
-      <p class="text-lg md:text-xl text-neutral-300 max-w-2xl mb-7 leading-relaxed">
-        Deep gloss outside, everyday protection inside. Dylan does every car himself at the Cranbourne North studio.
+      <p class="offer-lead text-lg md:text-xl text-neutral-300 max-w-2xl mb-7 leading-relaxed">
+        Full detail, paint correction, ceramic coating and interior protection in one price. Wheels coated free. Dylan does every car himself in Cranbourne North.
       </p>
       <div class="offer-ctas">
         <a href="#claim" data-claim="hero" class="btn btn-primary">Claim my $990 offer</a>
         <a href="tel:0449801505" class="btn btn-secondary">Call Dylan 0449 801 505</a>
       </div>
-      <a href="#reviews" class="offer-rating">
-        <span class="offer-stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></span>
-        <span><strong>5.0</strong> from 100+ Google reviews</span>
-      </a>
-      <p class="text-sm text-neutral-400 mt-3">Limited to the next 5 customers. Nothing is paid online.</p>
+      <div class="offer-shots">
+        <img width="400" height="300" src="brand_assets/offer/tesla-model-y-studio-400.jpg" alt="Pink Tesla Model Y in the Radiant Rides studio" decoding="async" />
+        <img width="400" height="300" src="brand_assets/offer/mercedes-s63-studio-side-400.jpg" alt="Silver Mercedes-AMG S63 in the Radiant Rides studio" decoding="async" />
+        <img width="400" height="300" src="brand_assets/offer/mercedes-gle-wheel-400.jpg" alt="Clean black and silver Mercedes-Benz GLE wheel" decoding="async" />
+      </div>
+      <p class="text-sm text-neutral-400 mt-3">Open 7 days, 7am to 7pm. Limited to the next 5 customers.</p>
     </div>
     <div class="offer-quick" id="claim">
       <h2>Claim the $990 offer</h2>
-      <p>Dylan gets back to you to confirm the package and a date.</p>
+      <p>Three details and Dylan takes it from there.</p>
       <form id="ceramic-offer-top" action="https://formspree.io/f/mojrwrgw" method="POST">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <input type="hidden" name="_subject" value="New $990 ceramic coating enquiry from radiantridesautocare.com.au" />
@@ -408,8 +435,9 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
         <label><span>Phone</span><input type="tel" name="phone" required autocomplete="tel" class="form-input" placeholder="0400 000 000" /></label>
         <label><span>Car and year</span><input type="text" name="vehicle" required class="form-input" placeholder="e.g. 2024 Toyota RAV4" /></label>
         <button type="submit" class="btn btn-primary">Claim my $990 offer</button>
-        <p class="offer-quick-note">Nothing is paid online. Sending this does not lock in a place.</p>
+        <p class="offer-quick-note">Nothing to pay now. Dylan gets back to you to confirm your place and a date.</p>
       </form>
+      <blockquote class="offer-quote">"...He took care of both the inside and outside of my car and the result was better than I expected."<cite>Steven, Google review</cite></blockquote>
     </div>
     <div class="sub-card offer-bonus p-6 max-w-2xl">
         <div class="flex items-start gap-4">
@@ -424,35 +452,6 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
 </section>
 
 <section class="py-20 md:py-28">
-  <div class="container-x grid lg:grid-cols-5 gap-12 lg:gap-16">
-    <div class="lg:col-span-3">
-      <div class="tagline mb-4">Bought new or nearly new?</div>
-      <h2 class="text-3xl md:text-5xl mb-7 uppercase leading-tight">Coat it while the paint is still good</h2>
-      <div class="space-y-5 text-neutral-300 text-lg leading-relaxed">
-        <p>A ceramic coating seals in whatever finish is under it. Do it early and what gets sealed in is a car that still looks like the day you picked it up.</p>
-        <p>Newer paint needs a lighter polish, so the work goes into refining the finish rather than fixing it. Light swirls start building up from the very first washes, and once the coating is on, every wash after that is easier on the paint, because the dirt sits on the coating instead of gripping the clear coat.</p>
-        <p>Inside, the seats, carpets and trim are protected with products matched to each surface, so coffee, kids, pets and muddy shoes are easier to deal with from day one. Older car? Still welcome. Dylan checks the paint first and tells you honestly what it needs.</p>
-      </div>
-    </div>
-    <aside class="lg:col-span-2">
-      <div class="sub-card p-7 md:p-9">
-        <div class="tagline mb-4">At a glance</div>
-        <h3 class="text-2xl mb-5">The $990 ceramic offer</h3>
-        <ul class="space-y-3 text-neutral-200 text-base">
-          <li class="flex justify-between border-b border-white/10 pb-3"><span class="text-neutral-400">Price</span><span class="font-semibold">$990</span></li>
-          <li class="flex justify-between border-b border-white/10 pb-3"><span class="text-neutral-400">Coating</span><span class="font-semibold">Interior + exterior</span></li>
-          <li class="flex justify-between border-b border-white/10 pb-3"><span class="text-neutral-400">Paint correction</span><span class="font-semibold">Included</span></li>
-          <li class="flex justify-between border-b border-white/10 pb-3"><span class="text-neutral-400">Bonus</span><span class="font-semibold">Free wheel ceramic</span></li>
-          <li class="flex justify-between border-b border-white/10 pb-3"><span class="text-neutral-400">Where</span><span class="font-semibold">Cranbourne North studio</span></li>
-          <li class="flex justify-between"><span class="text-neutral-400">Spots</span><span class="font-semibold">Next 5 customers</span></li>
-        </ul>
-        <a href="#claim" data-claim="glance" class="btn btn-primary w-full mt-6">Claim my $990 offer</a>
-      </div>
-    </aside>
-  </div>
-</section>
-
-<section class="py-20 md:py-28 bg-[#0a0a0a]">
   <div class="container-x">
     <div class="max-w-2xl mb-10">
       <div class="tagline mb-4">Recent work</div>
@@ -488,7 +487,7 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
   </div>
 </section>
 
-<section id="reviews" class="py-20 md:py-28">
+<section id="reviews" class="py-20 md:py-28 bg-[#0a0a0a]">
   <div class="container-x">
     <div class="max-w-2xl mb-14">
       <div class="tagline mb-4">Google reviews</div>
@@ -502,13 +501,6 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
           <p class="text-neutral-200 leading-relaxed">"...WOW! We couldn't be happier with the results. The shine, the feel and the overall finish are amazing."</p>
         </div>
         <div class="text-sm"><span class="text-white font-semibold">Tracy</span><span class="text-neutral-500"> &middot; Google review</span></div>
-      </div>
-      <div class="service-card flex flex-col justify-between gap-5">
-        <div>
-          <div class="offer-stars mb-4" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z"/></svg></div>
-          <p class="text-neutral-200 leading-relaxed">"...He took care of both the inside and outside of my car and the result was better than I expected."</p>
-        </div>
-        <div class="text-sm"><span class="text-white font-semibold">Steven</span><span class="text-neutral-500"> &middot; Google review</span></div>
       </div>
       <div class="service-card flex flex-col justify-between gap-5">
         <div>
@@ -538,10 +530,40 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
         </div>
         <div class="text-sm"><span class="text-white font-semibold">Mahmut</span><span class="text-neutral-500"> &middot; Google review</span></div>
       </div>
+      <div class="service-card flex flex-col justify-between gap-5">
+        <p class="text-neutral-200 leading-relaxed">More than 100 customers have left a review. Read the rest on Google.</p>
+        <a href="https://maps.app.goo.gl/zjQsW3KK7zboiCJX7" target="_blank" rel="noopener" class="btn btn-secondary">Read more on Google</a>
+      </div>
     </div>
-    <div class="mt-10">
-      <a href="https://maps.app.goo.gl/zjQsW3KK7zboiCJX7" target="_blank" rel="noopener" class="btn btn-secondary">Read more reviews on Google</a>
+  </div>
+</section>
+
+<section class="py-20 md:py-28">
+  <div class="container-x grid lg:grid-cols-5 gap-12 lg:gap-16">
+    <div class="lg:col-span-3">
+      <div class="tagline mb-4">Bought new or nearly new?</div>
+      <h2 class="text-3xl md:text-5xl mb-7 uppercase leading-tight">Coat it while the paint is still good</h2>
+      <div class="space-y-5 text-neutral-300 text-lg leading-relaxed">
+        <p>A ceramic coating seals in whatever finish is under it. Do it early and what gets sealed in is a car that still looks like the day you picked it up.</p>
+        <p>Newer paint needs a lighter polish, so the work goes into refining the finish rather than fixing it. Light swirls start building up from the very first washes, and once the coating is on, every wash after that is easier on the paint, because the dirt sits on the coating instead of gripping the clear coat.</p>
+        <p>Inside, the seats, carpets and trim are protected with products matched to each surface, so coffee, kids, pets and muddy shoes are easier to deal with from day one. Older car? Still welcome. Dylan checks the paint first and tells you honestly what it needs.</p>
+      </div>
     </div>
+    <aside class="offer-glance lg:col-span-2">
+      <div class="sub-card p-7 md:p-9">
+        <div class="tagline mb-4">At a glance</div>
+        <h3 class="text-2xl mb-5">The $990 ceramic offer</h3>
+        <ul class="space-y-3 text-neutral-200 text-base">
+          <li class="flex justify-between border-b border-white/10 pb-3"><span class="text-neutral-400">Price</span><span class="font-semibold">$990</span></li>
+          <li class="flex justify-between border-b border-white/10 pb-3"><span class="text-neutral-400">Coating</span><span class="font-semibold">Interior + exterior</span></li>
+          <li class="flex justify-between border-b border-white/10 pb-3"><span class="text-neutral-400">Paint correction</span><span class="font-semibold">Included</span></li>
+          <li class="flex justify-between border-b border-white/10 pb-3"><span class="text-neutral-400">Bonus</span><span class="font-semibold">Free wheel ceramic</span></li>
+          <li class="flex justify-between border-b border-white/10 pb-3"><span class="text-neutral-400">Where</span><span class="font-semibold">Cranbourne North studio</span></li>
+          <li class="flex justify-between"><span class="text-neutral-400">Spots</span><span class="font-semibold">Next 5 customers</span></li>
+        </ul>
+        <a href="#claim" data-claim="glance" class="btn btn-primary w-full mt-6">Claim my $990 offer</a>
+      </div>
+    </aside>
   </div>
 </section>
 
@@ -683,7 +705,7 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
       <div class="service-card">
         <div class="text-xs uppercase tracking-[0.16em] text-[color:var(--accent)] mb-2 font-semibold">Step 01</div>
         <h3 class="text-xl mb-2">Send your enquiry</h3>
-        <p class="text-neutral-400 text-sm leading-relaxed">Tell us about the car using the form below. It takes under a minute.</p>
+        <p class="text-neutral-400 text-sm leading-relaxed">Your name, number and the car. It takes under a minute.</p>
       </div>
       <div class="service-card">
         <div class="text-xs uppercase tracking-[0.16em] text-[color:var(--accent)] mb-2 font-semibold">Step 02</div>
@@ -849,39 +871,17 @@ src="https://www.facebook.com/tr?id=987419320779913&ev=PageView&noscript=1" /></
             <input type="tel" name="phone" required autocomplete="tel" class="form-input" placeholder="0400 000 000" />
           </label>
         </div>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <label class="block">
-            <span class="block text-xs uppercase tracking-[0.16em] text-neutral-600 mb-1.5 font-semibold">Vehicle</span>
-            <input type="text" name="vehicle" required class="form-input" placeholder="e.g. Toyota RAV4" />
-          </label>
-          <label class="block">
-            <span class="block text-xs uppercase tracking-[0.16em] text-neutral-600 mb-1.5 font-semibold">How old is it?</span>
-            <select name="vehicle_age" required class="form-input">
-              <option value="">Select</option>
-              <option>Brand new (under 1 year)</option>
-              <option>1 to 3 years old</option>
-              <option>4 to 7 years old</option>
-              <option>8+ years old</option>
-            </select>
-          </label>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <label class="block">
-            <span class="block text-xs uppercase tracking-[0.16em] text-neutral-600 mb-1.5 font-semibold">Suburb</span>
-            <input type="text" name="suburb" class="form-input" placeholder="e.g. Berwick" />
-          </label>
-          <label class="block">
-            <span class="block text-xs uppercase tracking-[0.16em] text-neutral-600 mb-1.5 font-semibold">Email (optional)</span>
-            <input type="email" name="email" autocomplete="email" class="form-input" placeholder="you@example.com" />
-          </label>
-        </div>
+        <label class="block">
+          <span class="block text-xs uppercase tracking-[0.16em] text-neutral-600 mb-1.5 font-semibold">Car and year</span>
+          <input type="text" name="vehicle" required class="form-input" placeholder="e.g. 2024 Toyota RAV4" />
+        </label>
         <label class="block">
           <span class="block text-xs uppercase tracking-[0.16em] text-neutral-600 mb-1.5 font-semibold">Message (optional)</span>
           <textarea name="message" rows="4" class="form-input" placeholder="Anything Dylan should know, e.g. interested in tint too."></textarea>
         </label>
         <div class="pt-2">
           <button type="submit" class="btn btn-primary w-full sm:w-auto">Claim my $990 offer</button>
-          <p class="text-xs text-neutral-500 mt-3">Sending this does not lock in a place. Dylan gets back to you to confirm the package, your free wheel ceramic and a date.</p>
+          <p class="text-xs text-neutral-500 mt-3">Nothing to pay now. Dylan gets back to you to confirm your place, your free wheel ceramic and a date.</p>
         </div>
       </form>
     </div>
